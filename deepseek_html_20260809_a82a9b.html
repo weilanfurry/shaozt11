@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不凡之路 · 子域名停放</title>
+    <style>
+        /* 全局重置 & 字体 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 20% 30%, #1b2a3a, #0e1722);
+            padding: 1.5rem;
+            position: relative;
+            color: #eef5ff;
+        }
+
+        /* 背景装饰光晕 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -30%;
+            left: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(90, 140, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(255, 180, 80, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 主卡片 — 磨砂玻璃质感 */
+        .parking-card {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            width: 100%;
+            background: rgba(20, 34, 48, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3.5rem;
+            padding: 3rem 2.5rem 3.2rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        /* 标志性徽标 / 头像占位 */
+        .brand-icon {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .icon-ring {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #2f4b66, #1b2e40);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 150, 0.15) inset;
+            transition: transform 0.25s;
+        }
+
+        .icon-ring:hover {
+            transform: scale(1.02);
+        }
+
+        .icon-inner {
+            font-size: 3.4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f6e3b0, #dbbd7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(219, 189, 122, 0.2);
+            line-height: 1;
+        }
+
+        /* 主标题 */
+        .domain-title {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(135deg, #f5f0e8, #cfdbe8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 20, 40, 0.5);
+        }
+
+        .sub-domain {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #a8c0d9;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+            padding-bottom: 1.2rem;
+            display: inline-block;
+        }
+
+        /* 副标题 / 引用 */
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin: 1.2rem 0 1rem;
+            color: #deeaf9;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #e8dcc8, #c9d6e8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .quote-line {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #b7cfec;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            margin-bottom: 1.8rem;
+            letter-spacing: 0.4px;
+        }
+
+        .quote-line i {
+            font-style: italic;
+            color: #d4b68a;
+        }
+
+        /* 占位信息卡片 */
+        .parking-message {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 2.2rem;
+            padding: 1.8rem 1.5rem;
+            margin: 1.5rem 0 2rem;
+            border-left: 2px solid rgba(255, 200, 120, 0.25);
+            border-right: 2px solid rgba(255, 200, 120, 0.05);
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .parking-message p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #d7e3f2;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .parking-message .highlight {
+            color: #f3d9a4;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .subnote {
+            font-size: 0.9rem;
+            color: #8aa3c0;
+            margin-top: 0.25rem;
+            letter-spacing: 1px;
+        }
+
+        /* 子域名占位显示 (视觉强调) */
+        .domain-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            margin: 0.5rem auto 1.2rem;
+            max-width: fit-content;
+            border: 1px solid rgba(255, 215, 150, 0.08);
+        }
+
+        .domain-badge span {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #bdd3ed;
+        }
+
+        .domain-badge .accent {
+            color: #f0d59e;
+            font-weight: 500;
+        }
+
+        .domain-badge .sub {
+            color: #92abc9;
+            font-weight: 300;
+        }
+
+        /* 社交 / 联系占位 (极简) */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: #b0cae7;
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            font-weight: 300;
+        }
+
+        .contact-links a:hover {
+            color: #f0e2c6;
+            background: rgba(255, 215, 150, 0.06);
+            border-color: rgba(255, 215, 150, 0.15);
+            transform: translateY(-2px);
+            backdrop-filter: blur(4px);
+        }
+
+        .contact-links .icon {
+            margin-right: 6px;
+            opacity: 0.7;
+        }
+
+        /* 脚注 */
+        .footer-note {
+            margin-top: 2.8rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #5d7897;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 1.8rem;
+            font-weight: 300;
+        }
+
+        .footer-note span {
+            color: #8ba3c2;
+            letter-spacing: 2px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 550px) {
+            .parking-card {
+                padding: 2.2rem 1.5rem 2.5rem;
+                border-radius: 2.5rem;
+            }
+
+            .domain-title {
+                font-size: 2rem;
+            }
+
+            .icon-ring {
+                width: 80px;
+                height: 80px;
+            }
+
+            .icon-inner {
+                font-size: 2.6rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .parking-message p {
+                font-size: 1rem;
+            }
+
+            .contact-links {
+                gap: 1rem;
+            }
+
+            .domain-badge span {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .domain-title {
+                font-size: 1.7rem;
+            }
+            .sub-domain {
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+            .contact-links a {
+                font-size: 0.8rem;
+                padding: 0.2rem 0.5rem;
+            }
+        }
+
+        /* 小彩蛋：光标悬停微动 */
+        .parking-card:hover {
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 215, 150, 0.08) inset;
+        }
+    </style>
+</head>
+<body>
+    <div class="parking-card">
+        <!-- 品牌徽标：不凡之路的象征 -->
+        <div class="brand-icon">
+            <div class="icon-ring">
+                <span class="icon-inner">✦</span>
+            </div>
+        </div>
+
+        <!-- 主域名 + 子域名 占位 -->
+        <h1 class="domain-title">不凡之路</h1>
+        <div class="sub-domain">
+            <!-- 子域名显示，强调“子域名占位” -->
+            <span class="sub">✦</span> subdomain <span class="sub">✦</span>
+        </div>
+
+        <!-- 子域名 badge 具体展示 -->
+        <div class="domain-badge">
+            <span class="accent">不凡之路</span>
+            <span class="sub">·</span>
+            <span>子域名</span>
+            <span class="sub">·</span>
+            <span class="accent">占位停放</span>
+        </div>
+
+        <!-- 引用 / 心情 -->
+        <div class="tagline">行而不辍，未来可期</div>
+        <div class="quote-line">
+            <i>“ 此域名暂作停放 · 静候不凡 ”</i>
+        </div>
+
+        <!-- 核心停放说明 -->
+        <div class="parking-message">
+            <p>
+                <span class="highlight">✦ 不凡之路 · 子域名占位 ✦</span><br>
+                此页面为 <strong style="color:#e6d5b0;">子域名</strong> 临时停放页。
+                专属领地，正在建设中。
+            </p>
+            <p class="subnote">
+                —— 每一个不凡的起点，都始于一方留白 ——
+            </p>
+        </div>
+
+        <!-- 虚拟联系 / 占位  (保持简洁) -->
+        <div class="contact-links">
+            <a href="#"><span class="icon">✉</span> 未来·联络</a>
+            <a href="#"><span class="icon">◈</span> 不凡·印记</a>
+            <a href="#"><span class="icon">⌂</span> 归途</a>
+        </div>
+
+        <!-- 脚注：子域名信息 -->
+        <div class="footer-note">
+            <span>✧ 不凡之路 · 子域名停放页 ✧</span><br>
+            <span style="font-size:0.6rem; opacity:0.5; letter-spacing:2px;">subdomain · placeholder</span>
+        </div>
+    </div>
+</body>
+</html>
