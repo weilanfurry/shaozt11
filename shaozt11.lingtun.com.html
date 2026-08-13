@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不凡之路 · 个人档案</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box;}
+	a { color: #2d8cf0; text-decoration: none; }
+	a:visited { color: #2d8cf0; }  /* 让它和没点过一样 */
+
+
+  #toggleBtn {
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 1001;
+    padding: 10px 16px;
+    background: #2d8cf0; color: #fff;
+    border: none; border-radius: 6px;
+    cursor: pointer; font-size: 16px;
+  }
+
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: 50%; height: 100%;
+    background: #1f1f1f; color: #fff;
+    padding: 70px 0 20px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+  #sidebar.open { transform: translateX(0); }
+
+  #sidebar .nav-group { margin-bottom: 24px; }
+  #sidebar .nav-title {
+    padding: 8px 24px;
+    font-size: 13px; color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  #sidebar a {
+    display: block;
+    padding: 12px 24px;
+    color: #ccc; text-decoration: none;
+    border-bottom: 1px solid #333;
+  }
+  #sidebar a:hover { background: #333; color: #fff; }
+
+  /* 第一部分：头像+昵称 */
+  .profile {
+    text-align: center;
+    padding: 10px 24px 20px;
+    border-bottom: 1px solid #333;
+  }
+  .profile img {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #2d8cf0;
+  }
+  img{
+	width: 76px; height: 76px;
+    border-radius: 30%;
+    object-fit: cover;
+    border: 2px solid #2d8cf0;
+  }
+  .flex{
+    display:flex;
+  }
+  .profile .nick-en { font-size: 30px; margin-top: 20px; color: #fff; }
+  .profile .nick-cn { font-size: 14px; color: #aaa; margin-top: 4px; }
+
+  section { padding: 80px 40px; font-size: 16px; line-height: 1.8; }
+  #sec-profile  { background: #f5f5f5; }
+  #sec-contact  { background: #eaeaea; }
+  #sec-about    { background: #dedede; }
+
+  h2 { margin-bottom: 16px; }
+  .label { font-weight: bold; color: #2d8cf0; }
+ .container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            width: 90%;
+            animation: fadeIn .6s ease;
+        }
+@keyframes fadeIn {
+		from { opacity: 0; transform: translateY(12px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+/* 小屏：一行一个，第二个掉下去，竖线去掉 */
+@media (max-width: 400px) {
+  .container {
+    width: 100%;
+    border:10px;
+  }
+  .profile img{
+	width: 76px; height: 76px;
+  }
+  .profile .nick-en{
+	font-size:25px
+  }
+}
+@media (max-width: 375px) {
+  .container {
+    width: 100%;
+    border:1px;
+	margin:0px
+  }
+
+}
+</style>
+</head>
+<body>
+
+<button id="toggleBtn">☰ 菜单</button>
+
+<nav id="sidebar">
+  <!-- 第一部分：头像 + 昵称（头像自己换 src） -->
+  <div class="profile">
+	
+    <img src="./src/不凡之路.jpg" alt="头像">
+	<div class="nick-en">不凡之路</div>
+    <div class="nick-cn">shaozt11</div>
+	
+    
+  </div>
+
+  <!-- 导航：三个区块 -->
+  <div class="nav-group">
+    <div class="nav-title">导航</div>
+    <a href="#sec-profile" data-target="sec-profile">个人资料</a>
+    <a href="#sec-contact" data-target="sec-contact">联系方式</a>
+    <a href="#sec-about"   data-target="sec-about">关于我</a>
+  </div>
+</nav>
+
+<!-- 第一部分内容：头像+昵称展示区 -->
+<section id="sec-profile">
+  <h2>个人资料</h2>
+  <div class="container" style="background: #1f1f1f;color:white">
+  <div class="profile" style="border:none; text-align:left; padding:0;">
+	<div class="flex">
+    <img src="./src/不凡之路.jpg" alt="头像" style="width:120px;height:120px;">
+	<div style="padding:10px 30px 0px; text-align:left;">
+	<div class="nick-en" style="font-size:18px;"><b>不凡之路</b></div>
+    <div class="nick-cn" style="font-size:18px;">shaozt11</div>
+	</div>
+	</div><br> 
+	</div>
+	<div>
+	加入的组织：</div>
+	<div class="flex" style="border-bottom: 1px solid #333;">
+	<img src="./src/LingTun.jpg"><div style="padding:15px;">LingTun生态<br><a href="http://lingtun.com">官网lingtun.com</a></div>
+	</div>
+	
+	<div class="flex" style="border-bottom: 1px solid #333;">
+	<img src="./src/HGSpace.jpg"><div style="padding:15px;">HGSpace Studio<br><a href="http://www.xingjisoft.com">父组织官网www.xingjisoft.com</a></div>
+	</div>
+	<div>创建的组织：</div>
+	
+	
+	<div class="flex">
+	<img src="./src/DMZ.jpg"><div style="padding:15px;">DMZstudio<br><font color="grey">官网尚未制作，邀请期待</font></div>
+	</div>
+    
+
+  </div>
+</section>
+
+<!-- 第二部分：联系方式 -->
+<section id="sec-contact">
+  <h2>联系方式</h2>
+	<div class="container" style="background: #1f1f1f;color:white">
+  
+
+
+	<p><span class="label">首选：</span></p>
+	<div class="flex" style="border-bottom: 1px solid #333;">
+	<img src="./src/QQ.jpg"><div style="padding:15px;">LingTun生态<br><a href="http://lingtun.com">官网lingtun.com</a></div>
+	</div><div class="flex" style="border-bottom: 1px solid #333;">
+	<img src="./src/WeChat.jpg"><div style="padding:15px;">LingTun生态<br><a href="http://lingtun.com">官网lingtun.com</a></div>
+	</div>
+	<p><span class="label">常用：</span></p>
+	<div class="flex" style="border-bottom: 1px solid #333;">
+	<img src="./src/GitHub.jpg"><div style="padding:15px;">HGSpace Studio<br><a href="http://www.xingjisoft.com">shaozt11（不凡之路）</a></div>
+	</div><div class="flex" style="border-bottom: 1px solid #333;">
+	<img src="./src/Bilibili.jpg"><div style="padding:15px;">HGSpace Studio<br></div>
+	</div>
+	
+	<div class="flex" style="border-bottom: 1px solid #333;">
+	<img src="./src/QQemail.jpg"><div style="padding:15px;">HGSpace Studio<br><a href="http://www.xingjisoft.com">shaozt11（不凡之路）</a></div>
+	</div><div class="flex" style="border-bottom: 1px solid #333;">
+	<img src="./src/163.jpg"><div style="padding:15px;">HGSpace Studio<br></div>
+	</div>
+	
+	<p><span class="label">备用：</span></p>
+	
+	
+	<div class="flex">
+	<img src="./src/Outlook.svg"><div style="padding:15px;">DMZstudio<br><font color="grey">官网尚未制作，邀请期待</font></div>
+	</div>
+    
+
+  </div>
+  <p><span class="label">首选：</span>QQ ／ 邮箱（你自行填写）</p>
+  <p><span class="label">常用：</span>（你自行填写，如微信、GitHub）</p>
+  <p><span class="label">备用：</span>（你自行填写）</p>
+</section>
+
+<!-- 第三部分：AI 总结介绍 -->
+<section id="sec-about">
+  <h2>关于我 · 全栈开发者身份档案</h2>
+
+  <p style="margin-bottom:12px;"><span class="label">核心座右铭：</span>“优秀者借鉴伟大者，伟大者超越现有者。Good artists copy; great artists steal. ——我要做的不是复刻，而是在CPU、GPU、系统与兼容层的每一处，基于自主精神，超越历史的巅峰。”</p>
+
+  <h3>1. 核心精神与行事准则</h3>
+  <p><span class="label">用户标签：</span>仰望巅峰的系统构建者，浙江地区中学生，以“从硬件到软件全栈自制”为终身目标。</p>
+  <p><span class="label">三大支柱：</span></p>
+  <p><b>① 自主创新（信仰核心）</b>：深度崇拜华为鸿蒙的突围精神；致敬“两弹一星”精神；个人信条——没有“救世主”，只有自己救自己。</p>
+  <p><b>② 借鉴为基，超越为本</b>：不排斥成熟技术，但所有借鉴服务于“自主超越”，最终目标 100% 国产自主可控。</p>
+  <p><b>③ 极致全栈</b>：从 CPU 指令集、GPU 渲染管线到系统内核、兼容层，拒绝任何环节“拿来主义”。</p>
+
+  <h3>2. 软件核心项目：【自定义操作系统 - 自主纪元】</h3>
+  <p><b>底层构建：</b>自主设计 CPU 微架构与指令集、自主研发 GPU 核心；从零编写自主 Bootloader 与固件，实现安全启动与底层硬件控制。</p>
+  <p><b>兼容层计划（超越 WINE）：</b>打造比 WINE 更底层、更高效、更自主的原生运行环境——接口完全自主、性能原生级、生态全覆盖（Windows→安卓→Linux）。</p>
+
+  <h3>3. 学业追求</h3>
+  <p>浙江绍兴中学生。数学筑基芯片/图形学；英语精读技术文档但为我所用；计算机深学 C/C++、汇编、组成原理、OS、编译原理。</p>
+
+  <h3>4. 阶段性里程碑</h3>
+  <p><b>筑基期（当前）：</b>扎实数理与编程，吃透底层原理。<br>
+     <b>攻坚期：</b>完成自主内核与兼容层，核心技术 100% 自主。<br>
+     <b>巅峰期：</b>系统自举+硬件深度优化，建自主生态，为国数字安全贡献力量。</p>
+</section>
+
+<script>
+  const btn = document.getElementById('toggleBtn');
+  const sidebar = document.getElementById('sidebar');
+
+  btn.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+  sidebar.querySelectorAll('a[data-target]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.getElementById(link.getAttribute('data-target'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      sidebar.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
