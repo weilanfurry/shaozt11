@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不凡之路 · 个人档案</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box;}
+	a { color: #2d8cf0; text-decoration: none; }
+	a:visited { color: #2d8cf0; }  /* 让它和没点过一样 */
+
+  #toggleBtn {
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 1001;
+    padding: 10px 16px;
+    background: #2d8cf0; color: #fff;
+    border: none; border-radius: 6px;
+    cursor: pointer; font-size: 16px;
+  }
+
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: 50%; height: 100%;
+    background: #1f1f1f; color: #fff;
+    padding: 70px 0 20px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+  #sidebar.open { transform: translateX(0); }
+
+  #sidebar .nav-group { margin-bottom: 24px; }
+  #sidebar .nav-title {
+    padding: 8px 24px;
+    font-size: 13px; color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  #sidebar a {
+    display: block;
+    padding: 12px 24px;
+    color: #ccc; text-decoration: none;
+    border-bottom: 1px solid #333;
+  }
+  #sidebar a:hover { background: #333; color: #fff; }
+
+  /* 第一部分：头像+昵称 */
+  .profile {
+    text-align: center;
+    padding: 10px 24px 20px;
+    border-bottom: 1px solid #333;
+  }
+  .profile img {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #2d8cf0;
+  }
+  img{
+	width: 76px; height: 76px;
+    border-radius: 30%;
+    object-fit: cover;
+    border: 2px solid #2d8cf0;
+  }
+  .flex{
+    display:flex;
+  }
+  .profile .nick-en { font-size: 30px; margin-top: 20px; color: #fff; }
+  .profile .nick-cn { font-size: 14px; color: #aaa; margin-top: 4px; }
+
+  section { padding: 80px 40px; font-size: 16px; line-height: 1.8; }
+  #sec-profile  { background: #f5f5f5; }
+  #sec-contact  { background: #eaeaea; }
+  #sec-about    { background: #dedede; }
+  #sec-dev      { background: #d2d2d2; }
+
+  h2 { margin-bottom: 16px; }
+  .label { font-weight: bold; color: #2d8cf0; }
+  .container {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 600px;
+    width: 90%;
+    animation: fadeIn .6s ease;
+  }
+
+  /* 网格布局：让列表项按屏幕宽度排多列 */
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  /* 列表项默认（手机）：一行一个，占满 */
+  .grid > .flex {
+    width: 100%;
+  }
+  /* 去掉标题文字默认的 flex 表现，让它单独成行 */
+  .grid .grid-title {
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  /* 布局优化：统一列表项间距（解决有松有紧） */
+  .grid > .flex {
+    padding: 14px 8px;
+  }
+  .grid > .flex > div {
+    padding: 0;
+    overflow-wrap: break-word;
+    word-break: break-all;
+  }
+
+  /* ===== 座右铭打字机 ===== */
+  #motto {
+    margin: 18px 0 22px;
+    text-align: right;          /* 默认靠右（手机三行靠右） */
+    font-size: 15px;
+    color: #ccc;
+    line-height: 1.7;
+    min-height: 72px;           /* 预留三行高度，避免打字时跳动 */
+  }
+  #motto .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: #2d8cf0;
+    vertical-align: -0.1em;
+    margin-left: 2px;
+  }
+  #motto .cursor.on { background: #2d8cf0; }
+  #motto .cursor.off { background: transparent; }
+
+  /* 电脑端：一行横排，居中 */
+  @media (min-width: 768px) {
+    #motto {
+      text-align: center;
+      font-size: 18px;
+      min-height: 32px;
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 开发者功能：按钮 */
+  #devToggleBtn {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 28px;
+    background: #2d8cf0; color: #fff;
+    border: none; border-radius: 6px;
+    cursor: pointer; font-size: 18px;
+  }
+
+  /* 下载列表：可滚动 */
+  #devContent {
+    margin-top: 24px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+  #devContent .flex {
+    align-items: center;
+  }
+  #devContent .flex img {
+    width: 64px; height: 64px;
+    flex-shrink: 0;
+  }
+
+  /* ===== 电脑端：多列布局 ===== */
+  @media (min-width: 768px) {
+    .container {
+      max-width: 900px;
+    }
+    /* 组织区：永远一行两个（正好两个同类） */
+    #sec-profile .grid > .flex {
+      width: 50%;
+    }
+    /* 联系方式、下载区：一行两个 */
+    #sec-contact .grid > .flex,
+    #devContent .grid > .flex {
+      width: 50%;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .container {
+      max-width: 1200px;
+    }
+    /* 超大屏：联系方式、下载区一行三个（组织区仍保持两个） */
+    #sec-contact .grid > .flex,
+    #devContent .grid > .flex {
+      width: 33.33%;
+    }
+  }
+
+/* 小屏：一行一个 */
+@media (max-width: 400px) {
+  .container {
+    width: 100%;
+    border:10px;
+  }
+  .profile img{
+	width: 76px; height: 76px;
+  }
+  .profile .nick-en{
+	font-size:25px
+  }
+}
+@media (max-width: 375px) {
+  .container {
+    width: 100%;
+    border:1px;
+	margin:0px
+  }
+}
+</style>
+</head>
+<body>
+
+<button id="toggleBtn">☰ 菜单</button>
+
+<nav id="sidebar">
+  <div class="profile">
+    <img src="./src/不凡之路.jpg" alt="头像">
+    <div class="nick-en">不凡之路</div>
+    <div class="nick-cn">shaozt11</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-title">导航</div>
+    <a href="#sec-profile" data-target="sec-profile">个人资料</a>
+    <a href="#sec-contact" data-target="sec-contact">联系方式</a>
+    <a href="#sec-about"   data-target="sec-about">关于我</a>
+    <a href="#sec-dev"     data-target="sec-dev">开发者功能</a>
+  </div>
+</nav>
+
+<!-- 第一部分：个人资料 -->
+<section id="sec-profile">
+  <h2>个人资料</h2>
+  <div class="container" style="background: #1f1f1f;color:white">
+    <div class="profile" style="border:none; text-align:left; padding:0;">
+      <div class="flex">
+        <img src="./src/不凡之路.jpg" alt="头像" style="width:120px;height:120px;">
+        <div style="padding:10px 30px 0px; text-align:left;">
+          <div class="nick-en" style="font-size:18px;"><b>不凡之路</b></div>
+          <div class="nick-cn" style="font-size:18px;">shaozt11</div>
+        </div>
+      </div>
+      <br>
+    </div>
+
+    <!-- 座右铭打字机 -->
+    <div id="motto" aria-live="polite"></div>
+
+    <div class="grid">
+      <div class="grid-title">加入的组织：</div>
+
+      <div class="flex" style="border-bottom: 1px solid #333;">
+        <img src="./src/LingTun.jpg">
+        <div style="padding:15px;">LingTun生态<br><a href="http://lingtun.com">官网lingtun.com</a></div>
+      </div>
+
+      <div class="flex" style="border-bottom: 1px solid #333;">
+        <img src="./src/HGSpace.jpg">
+        <div style="padding:15px;">HGSpace Studio<br><a href="http://www.xingjisoft.com">父组织官网www.xingjisoft.com</a></div>
+      </div>
+
+      <div class="grid-title" style="margin-top:12px;">创建的组织：</div>
+
+      <div class="flex">
+        <img src="./src/DMZ.jpg">
+        <div style="padding:15px;">DMZstudio<br><font color="grey">官网尚未制作，邀请期待</font></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 第二部分：联系方式 -->
+<section id="sec-contact">
+  <h2>联系方式</h2>
+  <div class="container" style="background: #1f1f1f;color:white">
+    <div class="grid">
+      <div class="grid-title"><span class="label">首选：</span></div>
+
+      <div class="flex" style="border-bottom: 1px solid #333;">
+        <img src="./src/QQ.jpg">
+        <div style="padding:15px;">QQ号：1271087893<br>QID：shaozt11</div>
+      </div>
+
+      <div class="flex" style="border-bottom: 1px solid #333;">
+        <img src="./src/WeChat.jpg">
+        <div style="padding:15px;">微信<br><font color="grey">暂无注册，邀请期待</font></div>
+      </div>
+
+      <div class="grid-title"><span class="label">常用：</span></div>
+
+      <div class="flex" style="border-bottom: 1px solid #333;">
+        <img src="./src/GitHub.jpg">
+        <div style="padding:15px;">Github<br><a href="https://github.com/shaozt11">shaozt11（不凡之路）</a></div>
+      </div>
+
+      <div class="flex" style="border-bottom: 1px solid #333;">
+        <img src="./src/Bilibili.jpg">
+        <div style="padding:15px;">B站<br><a href="https://space.bilibili.com/3690992920168467">@不凡之路_邵总</a></div>
+      </div>
+
+      <div class="flex" style="border-bottom: 1px solid #333;">
+        <img src="./src/QQemail.jpg">
+        <div style="padding:15px;">QQ邮箱<br><a href="mailto:1271087893@qq.com">1271087893@qq.com</a></div>
+      </div>
+
+      <div class="flex" style="border-bottom: 1px solid #333;">
+        <img src="./src/163.jpg">
+        <div style="padding:15px;">163邮箱<br><a href="mailto:shaozt2011@163.com">shaozt2011@163.com</a></div>
+      </div>
+
+      <div class="grid-title"><span class="label">备用：</span></div>
+
+      <div class="flex">
+        <img src="./src/Outlook.svg">        <div style="padding:15px;">微软邮箱<br><a href="mailto:shaozt2011@outlook.com">shaozt2011@outlook.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 第三部分：关于我 -->
+<section id="sec-about">
+  <h2>关于我 · 全栈开发者身份档案</h2>
+  <h3><font color='red'>AI评价有夸大成分，仅供参考！</font></h3>
+
+  <p style="margin-bottom:12px;"><span class="label">核心座右铭：</span>“优秀者借鉴伟大者，伟大者超越现有者。Good artists copy; great artists steal. ——我要做的不是复刻，而是在CPU、GPU、系统与兼容层的每一处，基于自主精神，超越历史的巅峰。”</p>
+
+  <h3>1. 核心精神与行事准则</h3>
+  <p><span class="label">用户标签：</span>仰望巅峰的系统构建者，浙江地区中学生，以“从硬件到软件全栈自制”为终身目标。</p>
+  <p><span class="label">三大支柱：</span></p>
+  <p><b>① 自主创新（信仰核心）</b>：深度崇拜华为鸿蒙的突围精神；致敬“两弹一星”精神；个人信条——没有“救世主”，只有自己救自己。</p>
+  <p><b>② 借鉴为基，超越为本</b>：不排斥成熟技术，但所有借鉴服务于“自主超越”，最终目标 100% 国产自主可控。</p>
+  <p><b>③ 极致全栈</b>：从 CPU 指令集、GPU 渲染管线到系统内核、兼容层，拒绝任何环节“拿来主义”。</p>
+
+  <h3>2. 软件核心项目：【自定义操作系统 - 自主纪元】</h3>
+  <p><b>底层构建：</b>自主设计 CPU 微架构与指令集、自主研发 GPU 核心；从零编写自主 Bootloader 与固件，实现安全启动与底层硬件控制。</p>
+  <p><b>兼容层计划（超越 WINE）：</b>打造比 WINE 更底层、更高效、更自主的原生运行环境——接口完全自主、性能原生级、生态全覆盖（Windows→安卓→Linux）。</p>
+
+  <h3>3. 学业追求</h3>
+  <p>浙江绍兴中学生。数学筑基芯片/图形学；英语精读技术文档但为我所用；计算机深学 C/C++、汇编、组成原理、OS、编译原理。</p>
+
+  <h3>4. 阶段性里程碑</h3>
+  <p><b>筑基期（当前）：</b>扎实数理与编程，吃透底层原理。<br>
+     <b>攻坚期：</b>完成自主内核与兼容层，核心技术 100% 自主。<br>
+     <b>巅峰期：</b>系统自举+硬件深度优化，建自主生态，为国数字安全贡献力量。</p>
+</section>
+
+<!-- 第四部分：开发者功能 -->
+<section id="sec-dev">
+  <h2>开发者功能</h2>
+  <div class="container" style="background: #1f1f1f;color:white">
+    <button id="devToggleBtn">下载全部资源</button>
+
+    <div id="devContent" style="display:none;">
+      <div style="margin-bottom:12px;">资源下载服务：</div>
+
+      <div class="grid">
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/不凡之路.jpg" alt="不凡之路">
+          <div style="padding:15px;">不凡之路 · 头像<br><a href="./src/不凡之路.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/LingTun.jpg" alt="LingTun">
+          <div style="padding:15px;">LingTun生态<br><a href="./src/LingTun.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/HGSpace.jpg" alt="HGSpace">
+          <div style="padding:15px;">HGSpace Studio<br><a href="./src/HGSpace.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/DMZ.jpg" alt="DMZ">
+          <div style="padding:15px;">DMZstudio<br><a href="./src/DMZ.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/QQ.jpg" alt="QQ">
+          <div style="padding:15px;">QQ 联系方式<br><a href="./src/QQ.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/WeChat.jpg" alt="微信">
+          <div style="padding:15px;">微信联系方式<br><a href="./src/WeChat.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/GitHub.jpg" alt="GitHub">
+          <div style="padding:15px;">GitHub<br><a href="./src/GitHub.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/Bilibili.jpg" alt="Bilibili">
+          <div style="padding:15px;">Bilibili<br><a href="./src/Bilibili.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/QQemail.jpg" alt="QQ邮箱">
+          <div style="padding:15px;">QQ 邮箱<br><a href="./src/QQemail.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/163.jpg" alt="163">
+          <div style="padding:15px;">163 邮箱<br><a href="./src/163.jpg" download>点击下载</a></div>
+        </div>
+
+        <div class="flex" style="border-bottom: 1px solid #333;">
+          <img src="./src/Outlook.svg" alt="Outlook">
+          <div style="padding:15px;">Outlook<br><a href="./src/Outlook.svg" download>点击下载</a></div>
+        </div>
+		
+		<div class="flex" style="border-bottom: 1px solid #333;">
+          <img alt="HTML">
+          <div style="padding:15px;">源码(非照片)<br><a href="./index.html" download>点击下载</a></div>
+        </div>
+		
+		<div class="flex">
+          <img alt="ZIP">
+          <div style="padding:15px;">照片打包带走<br><a href="./zip/src.zip" download>点击下载</a></div>
+        </div>
+		
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('toggleBtn');
+  const sidebar = document.getElementById('sidebar');
+
+  btn.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+  sidebar.querySelectorAll('a[data-target]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.getElementById(link.getAttribute('data-target'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      sidebar.classList.remove('open');
+    });
+  });
+
+  // 开发者功能：点击按钮显示/隐藏下载列表
+  const devBtn = document.getElementById('devToggleBtn');
+  const devContent = document.getElementById('devContent');
+
+  devBtn.addEventListener('click', () => {
+    if (devContent.style.display === 'none') {
+      devContent.style.display = 'block';
+      devBtn.textContent = '收起下载列表';
+    } else {
+      devContent.style.display = 'none';
+      devBtn.textContent = '下载全部图片';
+    }
+  });
+
+  // ===== 座右铭打字机（无限循环：打字 → 闪3下 → 回删 → 闪3下）=====
+  (function mottoTyping() {
+    const el = document.getElementById('motto');
+    // 完整句子（电脑端一行；手机端靠右自动折行）
+    const fullText = 'Good artists copy; great artists steal. — Steve Jobs';
+
+    const typeSpeed = 90;    // 打字速度（毫秒/字）
+    const delSpeed = 45;     // 回删速度
+    const holdTime = 1200;   // 打完停留时间
+    const blinkTimes = 3;    // 闪烁次数
+
+    let text = '';
+    let i = 0;
+
+    // 光标
+    function renderCursor() {
+      return '<span class="cursor on"></span>';
+    }
+
+    function updateDisplay() {
+      el.innerHTML = text + renderCursor();
+    }
+
+    // 光标闪烁 n 次后回调
+    function blink(n, callback) {
+      const cursor = el.querySelector('.cursor');
+      let count = 0;
+      const interval = setInterval(() => {
+        if (cursor) cursor.classList.toggle('off');
+        count++;
+        if (count >= n * 2) {  // 亮灭算一次，所以乘2
+          clearInterval(interval);
+          if (cursor) cursor.classList.remove('off');
+          callback();
+        }
+      }, 200);
+    }
+
+    function type() {
+      if (i < fullText.length) {
+        text += fullText[i];
+        i++;
+        updateDisplay();
+        setTimeout(type, typeSpeed);
+      } else {
+        // 打完，闪3下，然后开始回删
+        blink(blinkTimes, startDelete);
+      }
+    }
+
+    function startDelete() {
+      deleteChar();
+    }
+
+    function deleteChar() {
+      if (i > 0) {
+        i--;
+        text = fullText.slice(0, i);
+        updateDisplay();
+        setTimeout(deleteChar, delSpeed);
+      } else {
+        // 删光，闪3下，然后重新打字
+        blink(blinkTimes, () => { type(); });
+      }
+    }
+
+    // 启动
+    updateDisplay();
+    setTimeout(type, 500);
+  })();
+</script>
+
+</body>
+</html>
